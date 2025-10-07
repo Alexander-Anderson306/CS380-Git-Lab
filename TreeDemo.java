@@ -41,11 +41,48 @@ class BinarySearchTree{
    
    
    
-   /*
-   pre-order traversal
-   */
-   public void preOrderTraversal(Node root){
 
+   /**
+    * This method performs a pre-order traversal of the tree.
+    * It traverses the tree in the order of root, left, right.
+    * It uses a stack to keep track of visited nodes.
+    * It prints out the traversal result as a string of nodes enclosed in brackets.
+    */
+   public void preOrderTraversal(Node root){
+      //pre order is root, left, right
+
+      //return if the root is null
+      if(root == null){
+         IO.println("Tree is empty");
+         return;
+      }
+
+      //string for holding the traversal result
+      String result = "";
+
+      //temp node for traversal
+      Node temp = null;
+
+      //stack for storing nodes
+      Stack<Node> stack = new Stack<Node>();
+
+      //push root node
+      stack.push(root);
+      while(!stack.isEmpty()) {
+         temp = stack.pop();
+         //process current node
+         result += "[" + temp.value + "] ";
+         //push left and right ez
+         if(temp.right != null) {
+            stack.push(temp.right);
+         }
+         if(temp.left != null) {
+            stack.push(temp.left);
+         }
+      }
+
+      //print the result
+      IO.println(result);
    }
 
    
@@ -202,10 +239,13 @@ public class TreeDemo{
       t1.root = t1.insert(t1.root, 9);
       t1.root = t1.insert(t1.root, 90);
       t1.root =t1.insert(t1.root, 22);
+
+      IO.print("pre-order:   ");
+      t1.preOrderTraversal(t1.root);
             
-      System.out.print("in-order :   ");
+      IO.print("in-order :   ");
       t1.inOrderTraversal(t1.root);
-      System.out.println();
+      IO.println();
            
       
    }  
