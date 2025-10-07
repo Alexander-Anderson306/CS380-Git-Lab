@@ -1,6 +1,5 @@
 //stack library cuz recursion is for cowards
 import java.util.Stack;
-import java.util.HashMap;
 
 class Node{
    int value;
@@ -88,10 +87,11 @@ class BinarySearchTree{
    
    
 
+
    /**
     * This method performs an in-order traversal of the tree.
     * It traverses the tree in the order of left, root, right.
-    * It uses a stack and a hashmap to keep track of visited nodes.
+    * It uses a stack to keep track of visited nodes.
     * It prints out the traversal result as a string of nodes enclosed in brackets.
     */
    public void inOrderTraversal(Node root){
@@ -112,34 +112,19 @@ class BinarySearchTree{
       //stack for storing nodes
       Stack<Node> stack = new Stack<Node>();
 
-      //hashmap for storing visited nodes
-      HashMap<Node, Boolean> visited = new HashMap<Node, Boolean>();
-
       //push root node
       stack.push(root);
       while(!stack.isEmpty()){
          temp = stack.pop();
-         
-         //if the current node has no children add it to the result and mark it as visited
-         if(temp.left == null && temp.right == null){
-            result += "[" + temp.value + "] ";
-            visited.put(temp, true);
-         //if the current nodes left child has been visited, add it to the result and mark it as visited
-         } else if(temp.left != null && visited.get(temp.left) != null){
-            result += "[" + temp.value + "] ";
-            visited.put(temp, true);
-            //if the current node has a right node push it
-            if(temp.right != null) {
-               stack.push(temp.right);
-            }
-         //this case is when the current nodes left child has not been visited
-         } else if(temp.left != null){
+
+         //if temp is not null push its left child to the stack
+         if(temp != null) {
             stack.push(temp);
             stack.push(temp.left);
-         //this last case is when the current node has a right node, process the current node, then push the right node
-         } else {
+         //if temp is null pop the stack and process the current node and push its right child
+         } else if(!stack.isEmpty() &&stack.peek() != null) {
+            temp = stack.pop();
             result += "[" + temp.value + "] ";
-            visited.put(temp, true);
             stack.push(temp.right);
          }
       }
@@ -154,7 +139,29 @@ class BinarySearchTree{
    post-order traversal
    */
    public void postOrderTraversal(Node root){
-      //implement me
+      //post order is left right root
+      
+      //return if the root is null
+      if(root == null){
+         IO.println("Tree is empty");
+         return;
+      }
+
+      //this string will hold the traversal result
+      String result = "";
+
+      //temp node for traversal
+      Node temp = null;
+
+      //stack for storing nodes
+      Stack<Node> stack = new Stack<Node>();
+
+
+      //push root node
+      stack.push(root);
+      while(!stack.isEmpty()){
+         temp = stack.pop();
+      }
    }
    
    
