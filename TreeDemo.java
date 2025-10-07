@@ -135,9 +135,13 @@ class BinarySearchTree{
    
    
    
-   /*
-   post-order traversal
-   */
+
+   /**
+    * This method performs a post-order traversal of the tree.
+    * It traverses the tree in the order of left, right, root.
+    * It uses a stack to keep track of visited nodes.
+    * It prints out the traversal result as a string of nodes enclosed in brackets.
+    */
    public void postOrderTraversal(Node root){
       //post order is left right root
       
@@ -151,17 +155,38 @@ class BinarySearchTree{
       String result = "";
 
       //temp node for traversal
-      Node temp = null;
+      Node temp = root;
+      //parent used to check if we have visited the right child
+      Node parent = null;
 
       //stack for storing nodes
       Stack<Node> stack = new Stack<Node>();
 
-
       //push root node
-      stack.push(root);
-      while(!stack.isEmpty()){
-         temp = stack.pop();
+      while(temp != null || !stack.isEmpty()) {
+         //to the left to the left to the left to the left
+         if(temp != null) {
+            stack.push(temp);
+            temp = temp.left;
+         //now kick now kick now kick now kick
+         } else if(temp == null && !stack.isEmpty() && stack.peek() != null) {
+            //check if we have visted the right child
+            if(stack.peek().right == null || stack.peek().right == parent) {
+               //we have so we can process the child
+               temp = stack.pop();
+               result += "[" + temp.value + "] ";
+               //update the parent
+               parent = temp;
+               temp = null;
+            //to the right to the right to the right
+            } else if(stack.peek().right != null) {
+               temp = stack.peek().right;
+            }
+         }
       }
+
+      //print the result
+      IO.println(result);
    }
    
    
@@ -253,7 +278,9 @@ public class TreeDemo{
       IO.print("in-order :   ");
       t1.inOrderTraversal(t1.root);
       IO.println();
-           
-      
+
+      IO.print("post-order:   ");
+      t1.postOrderTraversal(t1.root);   
+      IO.println();
    }  
 }
