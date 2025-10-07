@@ -45,7 +45,20 @@ class BinarySearchTree{
    pre-order traversal
    */
    public void preOrderTraversal(Node root){
-      //pre order is left, root, right
+
+   }
+
+   
+   
+
+   /**
+    * This method performs an in-order traversal of the tree.
+    * It traverses the tree in the order of left, root, right.
+    * It uses a stack and a hashmap to keep track of visited nodes.
+    * It prints out the traversal result as a string of nodes enclosed in brackets.
+    */
+   public void inOrderTraversal(Node root){
+      //in order is left, root, right
       
       //return if the root is null
       if(root == null){
@@ -67,7 +80,7 @@ class BinarySearchTree{
 
       //push root node
       stack.push(root);
-      while(stack.peek() != null){
+      while(!stack.isEmpty()){
          temp = stack.pop();
          
          //if the current node has no children add it to the result and mark it as visited
@@ -96,15 +109,6 @@ class BinarySearchTree{
 
       //print the result
       IO.println(result);
-   }
-
-   
-   
-   /*
-   in-order traversal
-   */
-   public void inOrderTraversal(Node root){
-      //implement me
    }
    
    
@@ -135,6 +139,7 @@ class BinarySearchTree{
    */
    public int getMin(Node root){
       //implement me
+      return 0;
    }
   
   
@@ -145,6 +150,7 @@ class BinarySearchTree{
    */
    public int getMax(Node root){
 	  //implement me
+     return 0;
    }
    
    
@@ -190,12 +196,12 @@ class BinarySearchTree{
 public class TreeDemo{
    public static void main(String[] args){
       BinarySearchTree t1  = new BinarySearchTree();
-      t1.insert(t1.root, 24);
-      t1.insert(t1.root, 80);
-      t1.insert(t1. root, 18);
-      t1.insert(t1.root, 9);
-      t1.insert(t1.root, 90);
-      t1.insert(t1.root, 22);
+      t1.root = t1.insert(t1.root, 24);
+      t1.root = t1.insert(t1.root, 80);
+      t1.root = t1.insert(t1. root, 18);
+      t1.root = t1.insert(t1.root, 9);
+      t1.root = t1.insert(t1.root, 90);
+      t1.root =t1.insert(t1.root, 22);
             
       System.out.print("in-order :   ");
       t1.inOrderTraversal(t1.root);
