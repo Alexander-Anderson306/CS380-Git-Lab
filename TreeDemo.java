@@ -46,6 +46,7 @@ class BinarySearchTree{
     * It traverses the tree in the order of root, left, right.
     * It uses a stack to keep track of visited nodes.
     * It prints out the traversal result as a string of nodes enclosed in brackets.
+    * @param root the root node of the tree
     */
    public void preOrderTraversal(Node root){
       //pre order is root, left, right
@@ -93,6 +94,7 @@ class BinarySearchTree{
     * It traverses the tree in the order of left, root, right.
     * It uses a stack to keep track of visited nodes.
     * It prints out the traversal result as a string of nodes enclosed in brackets.
+    * @param root the root node of the tree
     */
    public void inOrderTraversal(Node root){
       //in order is left, root, right
@@ -141,6 +143,7 @@ class BinarySearchTree{
     * It traverses the tree in the order of left, right, root.
     * It uses a stack to keep track of visited nodes.
     * It prints out the traversal result as a string of nodes enclosed in brackets.
+    * @param root the root node of the tree
     */
    public void postOrderTraversal(Node root){
       //post order is left right root
@@ -191,10 +194,17 @@ class BinarySearchTree{
    
    
    
-   /*
-   a method to find the node in the tree
-   with a specific value
-   */
+
+   /**
+    * This method performs a pre-order traversal of the tree.
+    * It traverses the tree in the order of root, left, right.
+    * It uses a stack to keep track of visited nodes.
+    * It takes in a root node and a key, and returns true if the key is found in the tree.
+    * It returns false otherwise.
+    * @param root the root node of the tree
+    * @param key the key to search for
+    * @return true if the key is found in the tree, false otherwise
+    */
    public boolean find(Node root, int key){
       //preorder traversal to find the key
       if(root == null){
@@ -230,13 +240,29 @@ class BinarySearchTree{
    
    
    
-   /*
-   a method to find the node in the tree
-   with a smallest key
-   */
+
+
+   /**
+    * This method finds the minimum value in the tree.
+    * It performs a preorder traversal of the tree to find the node with the smallest value.
+    * If the tree is empty, it returns Integer.MIN_VALUE.
+    * @param root the root node of the tree
+    * @return the minimum value in the tree
+    */
    public int getMin(Node root){
-      //implement me
-      return 0;
+      //preorder traversal to find the key
+      if(root == null){
+         return Integer.MIN_VALUE;
+      }
+
+      //temp traversal node
+      Node temp = root;
+
+      while(temp.left != null) {
+         temp = temp.left;
+      }
+
+      return temp.value;
    }
   
   
@@ -324,5 +350,9 @@ public class TreeDemo{
       }else{
          IO.println("-1 is not in the tree");
       }
+
+      IO.println();
+
+      IO.println("The minimum value of the tree is: " + t1.getMin(t1.root));
    }  
 }
