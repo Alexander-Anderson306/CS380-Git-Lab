@@ -250,7 +250,7 @@ class BinarySearchTree{
     * @return the minimum value in the tree
     */
    public int getMin(Node root){
-      //preorder traversal to find the key
+      //go all the way to the left and thats our minimum value
       if(root == null){
          return Integer.MIN_VALUE;
       }
@@ -267,13 +267,27 @@ class BinarySearchTree{
   
   
   
-   /*
-   a method to find the node in the tree
-   with a largest key
-   */
+   
+   /**
+    * This method finds the maximum value in the tree.
+    * It performs a preorder traversal of the tree to find the node with the largest value.
+    * If the tree is empty, it returns Integer.MIN_VALUE.
+    * @param root the root node of the tree
+    * @return the maximum value in the tree
+    */
    public int getMax(Node root){
-	  //implement me
-     return 0;
+      //go all the way to the right
+      if(root == null){
+         return Integer.MIN_VALUE;
+      }
+
+      //temp traversal node
+      Node temp = root;
+
+      while(temp.right != null){
+         temp = temp.right;
+      }
+      return temp.value;
    }
    
    
@@ -354,5 +368,9 @@ public class TreeDemo{
       IO.println();
 
       IO.println("The minimum value of the tree is: " + t1.getMin(t1.root));
+
+      IO.println();
+
+      IO.println("The maximum value of the tree is: " + t1.getMax(t1.root));
    }  
 }
