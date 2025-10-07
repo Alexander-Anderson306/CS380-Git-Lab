@@ -1,3 +1,7 @@
+//stack library cuz recursion is for cowards
+import java.util.Stack;
+import java.util.HashMap;
+
 class Node{
    int value;
    Node left, right;
@@ -41,7 +45,57 @@ class BinarySearchTree{
    pre-order traversal
    */
    public void preOrderTraversal(Node root){
-      //implement me
+      //pre order is left, root, right
+      
+      //return if the root is null
+      if(root == null){
+         IO.println("Tree is empty");
+         return;
+      }
+
+      //this string will hold the traversal result
+      String result = "";
+
+      //temp node for traversal
+      Node temp = null;
+
+      //stack for storing nodes
+      Stack<Node> stack = new Stack<Node>();
+
+      //hashmap for storing visited nodes
+      HashMap<Node, Boolean> visited = new HashMap<Node, Boolean>();
+
+      //push root node
+      stack.push(root);
+      while(stack.peek() != null){
+         temp = stack.pop();
+         
+         //if the current node has no children add it to the result and mark it as visited
+         if(temp.left == null && temp.right == null){
+            result += "[" + temp.value + "] ";
+            visited.put(temp, true);
+         //if the current nodes left child has been visited, add it to the result and mark it as visited
+         } else if(temp.left != null && visited.get(temp.left) != null){
+            result += "[" + temp.value + "] ";
+            visited.put(temp, true);
+            //if the current node has a right node push it
+            if(temp.right != null) {
+               stack.push(temp.right);
+            }
+         //this case is when the current nodes left child has not been visited
+         } else if(temp.left != null){
+            stack.push(temp);
+            stack.push(temp.left);
+         //this last case is when the current node has a right node, process the current node, then push the right node
+         } else {
+            result += "[" + temp.value + "] ";
+            visited.put(temp, true);
+            stack.push(temp.right);
+         }
+      }
+
+      //print the result
+      IO.println(result);
    }
 
    
