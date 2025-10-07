@@ -196,8 +196,36 @@ class BinarySearchTree{
    with a specific value
    */
    public boolean find(Node root, int key){
-	  //implement me
-      return false;           
+      //preorder traversal to find the key
+      if(root == null){
+         return false;
+      }
+
+      //temp traversal node
+      Node temp = null;
+
+      //stack for storing nodes
+      Stack<Node> stack = new Stack<Node>();
+
+      //push root node
+      stack.push(root);
+      while(!stack.isEmpty()) {
+         temp = stack.pop();
+         if(temp.value == key){
+            return true;
+         }
+
+         //push left and right ez style
+         if(temp.right != null) {
+            stack.push(temp.right);
+         }
+
+         if(temp.left != null) {
+            stack.push(temp.left);
+         }
+      }
+
+      return false;
    }
    
    
@@ -282,5 +310,19 @@ public class TreeDemo{
       IO.print("post-order:   ");
       t1.postOrderTraversal(t1.root);   
       IO.println();
+
+      if(t1.find(t1.root, 18)){
+         IO.println("18 is in the tree");
+      }else{
+         IO.println("18 is not in the tree");
+      }
+
+      IO.println();
+
+      if(t1.find(t1.root, -1)){
+         IO.println("-1 is in the tree");
+      }else{
+         IO.println("-1 is not in the tree");
+      }
    }  
 }
